@@ -229,7 +229,9 @@
     "connectTip2": "Enable SSH over Wi-Fi in KUAL → USBNetwork (or your jailbreak's equivalent).",
     "connectTip3": "On many models, typing ;711 in the Kindle search bar shows its Wi-Fi IP.",
     "connectTip4": "Guest networks with client isolation block discovery — use the main network.",
-    "manualAddTitle": "Register without testing"
+    "manualAddTitle": "Register without testing",
+    "editOnScreen": "✏️ Edit on screen",
+    "editOnScreenDone": "✓ Done editing"
   },
   "main": {
     "configInvalid": "Invalid configuration",
@@ -349,6 +351,20 @@
     "netWifi": "Wi-Fi",
     "netEthernet": "Ethernet",
     "netVpn": "VPN",
-    "netOther": "Network"
+    "netOther": "Network",
+    "editHint": "Drag to move · corner to resize · click the title or the top-right to edit",
+    "editAuto": "Automatic layout",
+    "editSaving": "saving…",
+    "editSaved": "saved ✓",
+    "editError": "not saved",
+    "editResize": "Drag to resize",
+    "editTitle": "Click to rename",
+    "editHeader": "Choose what shows here",
+    "editHeaderEmpty": "info",
+    "headerDate": "Date",
+    "headerTime": "Time",
+    "headerBattery": "Kindle battery",
+    "headerText": "Text",
+    "headerTextPlaceholder": "e.g. Office"
   }
 }
