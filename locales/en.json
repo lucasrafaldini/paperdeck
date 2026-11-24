@@ -230,8 +230,12 @@
     "connectTip3": "On many models, typing ;711 in the Kindle search bar shows its Wi-Fi IP.",
     "connectTip4": "Guest networks with client isolation block discovery — use the main network.",
     "manualAddTitle": "Register without testing",
-    "editOnScreen": "✏️ Edit on screen",
-    "editOnScreenDone": "✓ Done editing"
+    "editOnScreen": "Edit on screen",
+    "editOnScreenDone": "Done editing",
+    "blockEditor": "Block editor",
+    "blockEditorDone": "Back to preview",
+    "panelPet": "Pet",
+    "panelOnline": "Online"
   },
   "main": {
     "configInvalid": "Invalid configuration",

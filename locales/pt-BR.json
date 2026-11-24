@@ -230,8 +230,12 @@
     "connectTip3": "Em muitos modelos, digitar ;711 na busca do Kindle mostra o IP do Wi-Fi.",
     "connectTip4": "Redes de convidados com isolamento de clientes bloqueiam a descoberta — use a rede principal.",
     "manualAddTitle": "Cadastrar sem testar",
-    "editOnScreen": "✏️ Editar na tela",
-    "editOnScreenDone": "✓ Concluir edição"
+    "editOnScreen": "Editar na tela",
+    "editOnScreenDone": "Concluir edição",
+    "blockEditor": "Editor de blocos",
+    "blockEditorDone": "Voltar à prévia",
+    "panelPet": "Mascote",
+    "panelOnline": "Online"
   },
   "main": {
     "configInvalid": "Configuração inválida",
