@@ -93,6 +93,7 @@ const WIDGET_OPTIONS_SCHEMA: Record<string, { id: string; label: string; default
     { id: 'modelInfo', label: 'Modelo e status', default: true },
     { id: 'statGrid', label: 'Grid de métricas', default: true },
     { id: 'activeSession', label: 'Última sessão', default: true },
+    { id: 'quotas', label: 'Limites Free e OpenCode Go', default: true },
     { id: 'historyChart', label: 'Gráfico histórico 7d', default: true },
   ],
 }
@@ -159,7 +160,7 @@ export function LayoutEditor({ onSaved, onError, t, onClose }: LayoutEditorProps
 
   const handleToggleWidth = (id: string) => {
     setBlocks((prev) =>
-      prev.map((b) => (b.id === id ? { ...b, width: b.width === 'half' ? 'full' : 'half' } : b)),
+      prev.map((b) => (b.id === id ? { ...b, width: b.width === 'half' ? 'full' : 'half', w: undefined } : b)),
     )
   }
 
