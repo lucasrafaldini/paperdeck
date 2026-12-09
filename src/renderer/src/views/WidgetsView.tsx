@@ -127,6 +127,7 @@ const WIDGET_OPTIONS_SCHEMA: Record<string, { id: string; label: string; default
     { id: 'modelInfo', label: 'Modelo configurado e status do processo', default: true },
     { id: 'statGrid', label: 'Grid com sessões, mensagens e tokens', default: true },
     { id: 'activeSession', label: 'Título da sessão mais recente', default: true },
+    { id: 'quotas', label: 'Status e reset de limites (Free Tier / OpenCode Go)', default: true },
     { id: 'historyChart', label: 'Gráfico histórico de mensagens (7 dias)', default: true },
   ],
 }

@@ -729,7 +729,7 @@
     }
 
     if (t.tool === 'opencode') {
-      var statusBadge = t.status === 'Ativo' ? '● Ativo' : '○ Ocioso';
+      var statusBadge = t.status === 'Ativo' ? '● Ativo' : (t.status === 'Limite' ? '⛔ Limite' : '○ Ocioso');
       var modelName = modelLabel(t.model) || 'Ollama Local';
       if (opt.modelInfo !== false) {
         h += '<div class="card-meta">' +
@@ -757,6 +757,78 @@
       if (opt.activeSession !== false && t.activeSession) {
         h += '<div style="margin:4px 0 6px;padding:4px 8px;border:1.5px solid #000;border-radius:5px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
              '<strong>Última Sessão:</strong> ' + esc(t.activeSession) + '</div>';
+      }
+
+      if (opt.quotas !== false && t.quotas) {
+        var fmtCd = function(ms) {
+          if (!ms || ms <= 0) return '0m';
+          var totalMins = Math.ceil(ms / 60000);
+          var days = Math.floor(totalMins / 1440);
+          var hrs = Math.floor((totalMins % 1440) / 60);
+          var rem = totalMins % 60;
+          if (days > 0) return days + 'd ' + hrs + 'h';
+          return hrs > 0 ? (hrs + 'h ' + rem + 'm') : (rem + 'm');
+        };
+        var fmtClock = function(iso) {
+          if (!iso) return '';
+          var d = new Date(iso);
+          return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+        };
+        var fmtDateClock = function(iso) {
+          if (!iso) return '';
+          var d = new Date(iso);
+          if (isNaN(d.getTime())) return '';
+          return d.toLocaleDateString(locale(), { day: '2-digit', month: '2-digit' }) + ' ' +
+                 d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+        };
+
+        var gq = t.quotas.go || { status: 'ok' };
+        var fq = t.quotas.free || { status: 'ok' };
+
+        if (gq.windows) {
+          var renderGoBar = function(label, w) {
+            if (!w) return '';
+            var pct = Math.max(0, Math.min(100, Number(w.percent || 0)));
+            var isLim = w.status === 'rate-limited' || pct >= 100;
+            var remMs = w.resetsAt ? Math.max(0, new Date(w.resetsAt).getTime() - Date.now()) : 0;
+            var rightTxt = isLim ? ('⛔ ' + pct + '%') : (pct + '%');
+            var subLine = '';
+            if (isLim && remMs > 0) {
+              subLine = '<div style="font-size:10px;margin-top:1px;font-weight:bold">Bloqueado · Libera em ' + fmtCd(remMs) + ' (' + fmtDateClock(w.resetsAt) + ')</div>';
+            } else if (pct > 0 && remMs > 0) {
+              subLine = '<div style="font-size:10px;margin-top:1px;opacity:0.75">Reinicia em ' + fmtCd(remMs) + ' (' + fmtDateClock(w.resetsAt) + ')</div>';
+            }
+            return '<div style="margin:3px 0">' +
+                   '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:bold;margin-bottom:2px">' +
+                   '<span>' + label + '</span><span>' + rightTxt + '</span></div>' +
+                   '<div class="bar" style="height:11px;border:1.5px solid #000"><i style="width:' + pct + '%"></i></div>' +
+                   subLine +
+                   '</div>';
+          };
+          h += '<div style="margin:4px 0 6px;padding:5px 7px;border:1.5px solid #000;border-radius:5px">' +
+               renderGoBar('Go 5h (Rolling)', gq.windows.rolling) +
+               renderGoBar('Go Semanal', gq.windows.weekly) +
+               renderGoBar('Go Mensal', gq.windows.monthly) +
+               '</div>';
+        } else {
+          var goBadge = gq.status === 'limited'
+            ? ('⏳ Go (' + (gq.limitName || '5h') + ')')
+            : (gq.status === 'ready' ? '✓ Go' : '● Go');
+          var goDetail = gq.status === 'limited'
+            ? ('Libera em <strong>' + fmtCd(gq.remainingMs) + '</strong>' + (gq.resetsAt ? ' (' + fmtClock(gq.resetsAt) + ')' : ''))
+            : (gq.status === 'ready' ? '<strong>Pronto</strong>' : '<strong>Liberado</strong>');
+          h += '<div style="margin:4px 0 6px;padding:4px 8px;border:1.5px solid #000;border-radius:5px;display:flex;justify-content:space-between;font-size:11px">' +
+               '<strong>' + goBadge + '</strong><span>' + goDetail + '</span></div>';
+        }
+
+        var freeBadge = fq.status === 'limited' ? '⏳ Free Tier' : (fq.status === 'ready' ? '✓ Free Tier' : '● Free Tier');
+        var freeDetail = fq.status === 'limited'
+          ? ('Bloqueado · Libera em <strong>' + fmtCd(fq.remainingMs) + '</strong>' + (fq.resetsAt ? ' (' + fmtClock(fq.resetsAt) + ')' : ''))
+          : (fq.status === 'ready'
+            ? '<strong>Disponível</strong> (cooldown fim)'
+            : ('<strong>Disponível</strong>' + (fq.msgsToday > 0 ? ' · ' + fq.msgsToday + ' msgs hoje' : '')));
+        h += '<div style="margin:3px 0 6px;padding:4px 8px;border:1.5px solid #000;border-radius:5px;display:flex;justify-content:space-between;font-size:11px">' +
+             '<strong>' + freeBadge + '</strong><span>' + freeDetail + '</span></div>';
       }
 
       if (opt.historyChart !== false && Array.isArray(t.historyPoints)) {

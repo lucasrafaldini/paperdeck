@@ -93,6 +93,7 @@ const WIDGET_OPTIONS_SCHEMA: Record<string, { id: string; label: string; default
     { id: 'modelInfo', label: 'Modelo e status', default: true },
     { id: 'statGrid', label: 'Grid de métricas', default: true },
     { id: 'activeSession', label: 'Última sessão', default: true },
+    { id: 'quotas', label: 'Limites Free e OpenCode Go', default: true },
     { id: 'historyChart', label: 'Gráfico histórico 7d', default: true },
   ],
 }
